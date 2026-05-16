@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cozy Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brown:   #6b3f2a;
+      --cream:   #fdf6ec;
+      --orange:  #e07b39;
+      --light:   #fff9f0;
+      --text:    #3a2210;
+      --muted:   #9a7057;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: var(--brown);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul a {
+      color: #f5dfc5;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover {
+      color: var(--orange);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 90px 20px 70px;
+      background: linear-gradient(160deg, #fff4e6 0%, #fde8c8 100%);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      color: var(--brown);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    /* ── MENU SECTION ── */
+    .menu {
+      padding: 70px 60px;
+      background: var(--light);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 48px;
+      font-size: 0.95rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(107, 63, 42, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(107, 63, 42, 0.14);
+    }
+
+    .card .icon {
+      font-size: 2.6rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card .price {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--cream);
+      color: var(--orange);
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 70px 60px;
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--brown);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .about-img {
+      min-width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, #f5c99a, #e07b39);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--brown);
+      color: var(--cream);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .contact p {
+      color: #e8c9a8;
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      background: #fff9f0;
+      color: var(--text);
+      outline: none;
+    }
+
+    .contact-form textarea {
+      resize: none;
+      height: 110px;
+    }
+
+    .contact-form button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-form button:hover {
+      background: #c96a28;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--cream);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 650px) {
+      nav { padding: 14px 20px; }
+      nav ul { gap: 16px; }
+      .hero h1 { font-size: 2.2rem; }
+      .menu { padding: 50px 20px; }
+      .about { flex-direction: column; padding: 50px 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">☕ Cozy Café</div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Where Every Sip<br>Feels Like Home</h1>
+    <p>Fresh coffee, warm vibes, and handcrafted treats — made with love every single day.</p>
+    <a href="#menu" class="btn">Menu</a>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <h2 class="section-title">Our Favourites</h2>
+    <p class="section-sub">Simple ingredients, big flavours</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">☕</div>
+        <h3>Latte</h3>
+        <p>Smooth espresso with silky steamed milk and a hint of sweetness.</p>
+        <span class="price">Rs. 950</span>
+      </div>
+      <div class="card">
+        <div class="icon">🍰</div>
+        <h3>Cheesecake</h3>
+        <p>Creamy New York style cheesecake with a buttery biscuit base.</p>
+        <span class="price">Rs. 1200</span>
+      </div>
+      <div class="card">
+        <div class="icon">🧋</div>
+        <h3>Chai Frappe</h3>
+        <p>Desi chai blended with ice and topped with whipped cream.</p>
+        <span class="price">Rs. 1450</span>
+      </div>
+      <div class="card">
+        <div class="icon">🥐</div>
+        <h3>Croissant</h3>
+        <p>Flaky, buttery, freshly baked croissant — plain or with jam.</p>
+        <span class="price">Rs. 1150</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <div class="about-img">☕</div>
+      <div class="about-text">
+        <h2>Our Story</h2>
+        <p>
+          Cozy Café started in 2020 with one goal — give people a warm corner to breathe, think, and enjoy a good cup of coffee. We use locally sourced beans and fresh ingredients every day. Whether you're studying, meeting a friend, or just taking a break — you're always welcome here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Say Hello ✉️</h2>
+    <p>We'd love to hear from you. Drop us a message!</p>
+    <div class="contact-form">
+      <input type="text"  placeholder="Your Name" />
+      <input type="email" placeholder="Your Email" />
+      <textarea           placeholder="Your Message..."></textarea>
+      <button>Send Message</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Cozy Café — Made with ☕ and love</p>
+  </footer>
+
+</body>
+</html>
